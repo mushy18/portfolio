@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muskah Marof — AP Seminar Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --sand: #e8dcc8;
+    --terracotta: #c4622d;
+    --rust: #9e3d1a;
+    --deep: #1a1209;
+    --gold: #b8922a;
+    --sage: #4a6741;
+    --slate: #2d3748;
+    --teal: #1a5f6e;
+    --light-teal: #e8f4f7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--deep);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(184,146,42,0.2);
+    padding: 0.9rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--rust);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.78rem; font-weight: 500;
+    color: var(--slate);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    position: relative; overflow: hidden;
+  }
+  .hero-left {
+    background: var(--deep);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem; font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.2em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 1.8rem;
+  }
+  .hero-title em {
+    color: var(--terracotta);
+    font-style: italic;
+  }
+  .hero-sub {
+    color: rgba(245,240,232,0.65);
+    font-size: 0.95rem;
+    max-width: 380px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-meta {
+    display: flex; flex-direction: column; gap: 0.4rem;
+  }
+  .hero-meta span {
+    font-size: 0.75rem; color: rgba(245,240,232,0.4);
+    letter-spacing: 0.05em;
+  }
+  .hero-meta strong { color: var(--gold); font-weight: 500; }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+  .hero-right img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: sepia(20%) contrast(1.05);
+  }
+  .hero-right::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, var(--deep) 0%, transparent 30%);
+  }
+  .hero-scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(245,240,232,0.4);
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    z-index: 3;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(245,240,232,0.4), transparent);
+    animation: scrollPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:0.3;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.2)} }
+
+  /* SECTION COMMONS */
+  section { padding: 5rem 0; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2.5rem; }
+  .section-label {
+    font-size: 0.7rem; font-weight: 500;
+    color: var(--terracotta);
+    letter-spacing: 0.25em; text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1; max-width: 3rem;
+    height: 1px; background: var(--terracotta); opacity: 0.4;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+  p { margin-bottom: 1.2rem; color: #3a3020; }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    opacity: 0.3; margin: 0;
+  }
+
+  /* OVERVIEW */
+  #overview { background: var(--cream); }
+  .overview-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr;
+    gap: 5rem; align-items: start; margin-top: 2rem;
+  }
+  .research-card {
+    background: var(--deep);
+    color: var(--cream);
+    padding: 2.5rem;
+    border-radius: 2px;
+    position: relative; overflow: hidden;
+  }
+  .research-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--terracotta), var(--gold));
+  }
+  .research-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    color: var(--gold);
+  }
+  .research-card p { color: rgba(245,240,232,0.75); font-size: 0.9rem; margin-bottom: 0; }
+  .card-tag {
+    display: inline-block;
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--terracotta); font-weight: 500;
+    margin-bottom: 0.6rem;
+  }
+
+  /* SIGNPOST / CHAPTER MARKER */
+  .chapter-marker {
+    display: flex; align-items: center; gap: 1.2rem;
+    margin: 3.5rem 0 2rem;
+  }
+  .chapter-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 900;
+    color: var(--sand); line-height: 1;
+    flex-shrink: 0;
+  }
+  .chapter-info { border-left: 2px solid var(--terracotta); padding-left: 1.2rem; }
+  .chapter-info small {
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--terracotta); font-weight: 500;
+  }
+  .chapter-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700;
+    line-height: 1.2;
+    margin-top: 0.2rem;
+  }
+
+  /* IMAGES */
+  #images { background: var(--sand); }
+  .image-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .img-card {
+    background: white;
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(26,18,9,0.08);
+  }
+  .img-card.wide { grid-column: span 2; }
+  .img-card img {
+    width: 100%; aspect-ratio: 4/3; object-fit: cover;
+    display: block;
+  }
+  .img-card.wide img { aspect-ratio: 16/7; }
+  .img-caption {
+    padding: 0.9rem 1rem;
+    font-size: 0.78rem; line-height: 1.5;
+  }
+  .img-caption strong { display: block; font-weight: 500; color: var(--deep); margin-bottom: 0.2rem; }
+  .img-caption a { color: var(--terracotta); font-size: 0.72rem; word-break: break-all; }
+
+  /* VIDEO */
+  #video { background: var(--deep); }
+  #video .section-title { color: var(--cream); }
+  #video .section-label { color: var(--gold); }
+  #video .section-label::after { background: var(--gold); }
+  .video-wrapper {
+    margin-top: 2rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(184,146,42,0.2);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+  .video-placeholder {
+    aspect-ratio: 16/9;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #0d0b06 0%, #1a1209 50%, #0f1a1c 100%);
+    gap: 1.2rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .video-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(196,98,45,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(26,95,110,0.12) 0%, transparent 60%);
+  }
+  .play-btn {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 1;
+    transition: transform 0.25s, background 0.25s;
+    background: rgba(184,146,42,0.1);
+  }
+  .play-btn svg { fill: var(--gold); margin-left: 4px; }
+  .video-placeholder:hover .play-btn {
+    transform: scale(1.08);
+    background: rgba(184,146,42,0.2);
+  }
+  .video-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--cream);
+    position: relative; z-index: 1; text-align: center;
+    padding: 0 2rem;
+  }
+  .video-label small { display: block; font-size: 0.75rem; color: rgba(245,240,232,0.45); font-family: 'DM Sans', sans-serif; margin-top: 0.3rem; font-style: normal; }
+  .video-note {
+    padding: 1rem 1.5rem;
+    font-size: 0.8rem;
+    color: rgba(245,240,232,0.45);
+    border-top: 1px solid rgba(184,146,42,0.1);
+  }
+  /* Actual video embed */
+  .video-wrapper video, .video-wrapper iframe {
+    width: 100%; aspect-ratio: 16/9; display: block;
+    border: none;
+  }
+
+  /* STAKEHOLDERS */
+  #stakeholders { background: var(--cream); }
+  .stake-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem; margin-top: 2rem;
+  }
+  .stake-card {
+    padding: 1.8rem;
+    border: 1px solid var(--sand);
+    border-radius: 2px;
+    position: relative;
+    transition: box-shadow 0.2s;
+  }
+  .stake-card:hover { box-shadow: 0 4px 24px rgba(26,18,9,0.07); }
+  .stake-icon {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .stake-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  .stake-card p { font-size: 0.88rem; margin-bottom: 0; color: #4a3f2f; }
+  .perspective-tag {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase;
+    font-weight: 500; padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+  }
+
+  /* NARRATIVE / RESEARCH */
+  #research { background: var(--light-teal); }
+  .narrative-columns {
+    display: grid; grid-template-columns: 2fr 1fr;
+    gap: 4rem; margin-top: 1.5rem;
+  }
+  .pull-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-style: italic;
+    line-height: 1.5;
+    color: var(--teal);
+    border-left: 3px solid var(--teal);
+    padding: 1rem 0 1rem 1.5rem;
+    margin: 2rem 0;
+  }
+  .stat-callout {
+    background: white;
+    border-radius: 2px;
+    padding: 1.5rem;
+    margin-bottom: 1.2rem;
+    border-top: 3px solid var(--terracotta);
+    box-shadow: 0 2px 12px rgba(26,95,110,0.06);
+  }
+  .stat-callout .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900;
+    color: var(--terracotta);
+    line-height: 1;
+  }
+  .stat-callout p { font-size: 0.82rem; margin-bottom: 0; color: #3a4a4f; margin-top: 0.3rem; }
+
+  /* MOSQUE SECTION */
+  #mosque { background: #f7f3ec; }
+  .mosque-intro { max-width: 750px; margin-bottom: 2rem; }
+
+  /* REFLECTION */
+  #reflection { background: var(--deep); }
+  #reflection .section-title { color: var(--cream); }
+  #reflection .section-label { color: var(--gold); }
+  #reflection .section-label::after { background: var(--gold); }
+  .reflection-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem; margin-top: 2rem;
+  }
+  .reflection-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(184,146,42,0.15);
+    border-radius: 2px;
+    padding: 2rem;
+  }
+  .reflection-card:first-child { grid-column: span 2; }
+  .reflection-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+  .reflection-card p { color: rgba(245,240,232,0.75); font-size: 0.9rem; margin-bottom: 0.9rem; }
+  .reflection-card p:last-child { margin-bottom: 0; }
+
+  .next-steps {
+    margin-top: 2rem;
+    background: rgba(196,98,45,0.1);
+    border: 1px solid rgba(196,98,45,0.25);
+    border-radius: 2px;
+    padding: 2rem;
+  }
+  .next-steps h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+  }
+  .next-steps p { color: rgba(245,240,232,0.75); font-size: 0.9rem; }
+  .steps-list {
+    list-style: none; margin-top: 1rem;
+  }
+  .steps-list li {
+    color: rgba(245,240,232,0.7);
+    font-size: 0.88rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(245,240,232,0.08);
+    display: flex; gap: 0.8rem;
+  }
+  .steps-list li:last-child { border-bottom: none; }
+  .steps-list li::before {
+    content: '→';
+    color: var(--terracotta);
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #0d0b06;
+    padding: 2.5rem;
+    text-align: center;
+  }
+  footer p {
+    font-size: 0.75rem; color: rgba(245,240,232,0.3);
+    margin: 0;
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 50vh; }
+    .hero-right::after { background: linear-gradient(to bottom, var(--deep) 0%, transparent 40%); }
+    .overview-grid,
+    .narrative-columns,
+    .reflection-grid,
+    .stake-grid { grid-template-columns: 1fr; }
+    .reflection-card:first-child { grid-column: span 1; }
+    .image-grid { grid-template-columns: 1fr 1fr; }
+    .img-card.wide { grid-column: span 2; }
+    nav { padding: 0.8rem 1.2rem; }
+    .nav-links { gap: 1rem; }
+  }
+  @media (max-width: 600px) {
+    .image-grid { grid-template-columns: 1fr; }
+    .img-card.wide { grid-column: span 1; }
+    .hero-left { padding: 7rem 1.5rem 3rem; }
+    .container { padding: 0 1.2rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-name">Muskah Marof</span>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#mosque">Mosques</a></li>
+    <li><a href="#research">MVCs</a></li>
+    <li><a href="#stakeholders">Stakeholders</a></li>
+    <li><a href="#video">Video</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-left">
+    <p class="hero-eyebrow">AP Seminar — Digital Portfolio</p>
+    <h1 class="hero-title">
+      Two Crises.<br>
+      One <em>Systemic</em><br>
+      Failure.
+    </h1>
+    <p class="hero-sub">
+      An investigation into how institutional design — from zoning laws to crash-test standards — leaves Muslim youth and pregnant women behind.
+    </p>
+    <div class="hero-meta">
+      <span><strong>Researcher:</strong> Muskah Marof &nbsp;|&nbsp; ID: 149169185</span>
+      <span><strong>Course:</strong> AP Seminar &nbsp;|&nbsp; 2025–2026</span>
+      <span><strong>Papers:</strong> IWA &amp; IRR</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img
+      src="https://images.unsplash.com/photo-1519817650390-64a93db51149?w=900&q=80"
+      alt="Architectural interior with warm light"
+    />
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="container fade-up">
+    <p class="section-label">Research Overview</p>
+    <h2 class="section-title">Two Papers. One Thread.</h2>
+    <p style="max-width:680px;">
+      Across two independent research projects, a single question keeps surfacing: <em>who does our system design for?</em> Whether the institution is a mosque zoning board or an automotive safety lab, the answer often excludes the most vulnerable.
+    </p>
+
+    <div class="overview-grid">
+      <div>
+        <div class="chapter-marker">
+          <span class="chapter-num">01</span>
+          <div class="chapter-info">
+            <small>IWA — Individual Written Argument</small>
+            <h2>The Absence of Mosques</h2>
+          </div>
+        </div>
+        <p>
+          The mosque in America has evolved far beyond a house of prayer. It is a <strong>third space</strong> — a communal hub that bridges private home life and the broader public. Yet discriminatory zoning, NIMBY opposition, and architectural "retrofitting" have created a scarcity of Islamic space that directly threatens the mental health and social belonging of Muslim youth.
+        </p>
+        <p>
+          This paper argues that modern Arab café culture, the revival of the Ottoman <em>qahwa house</em>, is a promising — if imperfect — answer to that infrastructure gap, particularly for African American Muslim communities who face compounding pressures of gentrification and declining mosque participation.
+        </p>
+
+        <div class="chapter-marker">
+          <span class="chapter-num">02</span>
+          <div class="chapter-info">
+            <small>IRR — Individual Research Report</small>
+            <h2>Maternal &amp; Fetal Mortality in MVCs</h2>
+          </div>
+        </div>
+        <p>
+          Motor vehicle collisions are the leading cause of traumatic fetal mortality in the United States. This paper examines how the automotive industry's reliance on a male "reference body" — a 171-lb, 5'9" crash-test dummy — creates a lethal safety gap for pregnant women whose physiology is treated as an outlier rather than a standard.
+        </p>
+        <p>
+          Seatbelts, airbags, and seat geometry designed for the male body can cause placental abruption and fetal trauma in even low-speed crashes. The solution: mandate the <strong>MAMA-2B</strong> pregnant crash dummy in federal safety ratings.
+        </p>
+      </div>
+
+      <div>
+        <div class="research-card" style="margin-bottom:1.2rem;">
+          <span class="card-tag">IWA Core Argument</span>
+          <h3>"Spatial Thinning" and Social Isolation</h3>
+          <p>When the mosque is reduced to a singular prayer hall, youth mentorship, mental health support, and cultural identity-building all disappear. The resulting isolation is not merely a religious concern — it is a clinical one.</p>
+        </div>
+        <div class="research-card">
+          <span class="card-tag">IRR Core Argument</span>
+          <h3>The "Reference Man" Kills</h3>
+          <p>92,500 pregnant women are injured in crashes annually. Without federal mandates for pregnancy-specific crash testing, vehicles will continue to be built for a body that most passengers don't have.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- IMAGES / VISUALS -->
+<section id="images">
+  <div class="container fade-up">
+    <p class="section-label">Visual Evidence</p>
+    <h2 class="section-title">Images &amp; Sources</h2>
+    <p style="max-width:640px; margin-bottom:0.5rem;">
+      The following images illustrate the two research themes — mosque infrastructure in America and automotive safety gaps — with full source citations below each image.
+    </p>
+
+    <div class="image-grid">
+
+      <!-- Image 1: Mosque -->
+      <div class="img-card wide">
+        <img
+          src="https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=900&q=80"
+          alt="Interior of a mosque with geometric tile work"
+        />
+        <div class="img-caption">
+          <strong>01 — Mosque Architecture &amp; Sacred Space</strong>
+          The richly tiled interiors of traditional mosques stand in contrast to the "retrofit" warehouses many American Muslims worship in today. Zoning barriers and NIMBY opposition have forced communities into repurposed storefronts stripped of cultural identity.
+          <br><a href="https://unsplash.com/photos/Nkl_m3_rC6I" target="_blank">Source: Unsplash / @mostafa_meraji</a>
+        </div>
+      </div>
+
+      <!-- Image 2: Youth gathering -->
+      <div class="img-card">
+        <img
+          src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80"
+          alt="Young people gathered in a community space"
+        />
+        <div class="img-caption">
+          <strong>02 — Third Space &amp; Youth Community</strong>
+          Roughly 24% of Muslim youth feel unsupported by their religious communities (Ahmed &amp; Ezzeddine, 2020). Third spaces offer the low-stakes environment needed for hybrid identity formation.
+          <br><a href="https://unsplash.com/photos/group-of-people-yDp6bEhkO4g" target="_blank">Source: Unsplash / @kimdonkey</a>
+        </div>
+      </div>
+
+      <!-- Image 3: Arab Cafe -->
+      <div class="img-card">
+        <img
+          src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80"
+          alt="Cozy café interior with warm lighting"
+        />
+        <div class="img-caption">
+          <strong>03 — The Qahwa House Movement</strong>
+          Arab and Muslim-owned cafés are reinventing the Ottoman <em>maqha</em> tradition for Western cities — offering culturally grounded community without the formality of a prayer hall.
+          <br><a href="https://unsplash.com/photos/white-ceramic-cup-on-saucer-Yer5wfajN4" target="_blank">Source: Unsplash / @taylorrfrancis</a>
+        </div>
+      </div>
+
+      <!-- Image 4: Crash test dummy -->
+      <div class="img-card">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Crash_test_dummies_Volvo.jpg/640px-Crash_test_dummies_Volvo.jpg"
+          alt="Crash test dummies in a vehicle"
+        />
+        <div class="img-caption">
+          <strong>04 — The Male-Default Crash Test Dummy</strong>
+          Standard crash-test dummies replicate a 171-lb male body. No federal mandate requires a pregnant ATD in safety ratings — leaving 92,500 pregnant crash victims a year on inadequate data.
+          <br><a href="https://commons.wikimedia.org/wiki/File:Crash_test_dummies_Volvo.jpg" target="_blank">Source: Wikimedia Commons / Volvo Cars</a>
+        </div>
+      </div>
+
+      <!-- Image 5: Seatbelt -->
+      <div class="img-card">
+        <img
+          src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&q=80"
+          alt="Person wearing seatbelt in car"
+        />
+        <div class="img-caption">
+          <strong>05 — Seatbelt Displacement &amp; Uterine Risk</strong>
+          When a lap belt rides up onto the soft tissue of the uterus in a collision, even a low-speed crash can cause placental abruption — an injury largely absent from vehicle safety research because pregnant bodies aren't tested.
+          <br><a href="https://unsplash.com/photos/woman-driving-a-vehicle-while-looking-at-her-side-mirror-1p6i-wD0Umo" target="_blank">Source: Unsplash / @yoann_siloine</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VIDEO -->
+<section id="video">
+  <div class="container fade-up">
+    <p class="section-label">Original Video</p>
+    <h2 class="section-title">My Research in 3 Minutes</h2>
+    <p style="color:rgba(245,240,232,0.6); max-width:600px; margin-bottom:1.5rem;">
+      The video below was created and narrated by me. It covers the core arguments of both research projects and explains why both topics ultimately ask the same question: <em>who does the system protect?</em>
+    </p>
+
+    <div class="video-wrapper">
+      <!-- 
+        ═══════════════════════════════════════════════════
+        TO ADD YOUR VIDEO:
+        Replace the placeholder below with ONE of these:
+
+        A) Upload to YouTube, then use:
+           <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
+             allowfullscreen></iframe>
+
+        B) Upload the file directly — replace placeholder div with:
+           <video controls>
+             <source src="your-video-file.mp4" type="video/mp4">
+           </video>
+        ═══════════════════════════════════════════════════
+      -->
+      <div class="video-placeholder" onclick="this.style.cursor='wait'">
+        <div class="play-btn">
+          <svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="video-label">
+          "Who Does the System Protect?"
+          <small>Original voiceover video — Muskah Marof · AP Seminar 2026</small>
+        </div>
+      </div>
+      <div class="video-note">
+        📌 <strong style="color:rgba(245,240,232,0.6);">To publish:</strong> upload your recorded video to YouTube and paste the embed link above, or drop the video file into this folder and update the src.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MOSQUE NARRATIVE -->
+<section id="mosque">
+  <div class="container fade-up">
+    <p class="section-label">Research I — IWA</p>
+    <h2 class="section-title">The Absence of Mosques &amp;<br>the Rise of Arab Cafés</h2>
+
+    <div class="mosque-intro">
+      <p>
+        In America, the <em>masjid</em> — the mosque — has always been more than a prayer hall. It is a third space: a community anchor that sits between the private home and the anonymous public world. To understand what is lost when mosques disappear, we must first understand what they were always meant to provide.
+      </p>
+    </div>
+
+    <!-- Chapter: Context -->
+    <div class="chapter-marker">
+      <span class="chapter-num" style="color:#d4c4a0;">A</span>
+      <div class="chapter-info">
+        <small>Context</small>
+        <h2>Discrimination &amp; Identity Stress</h2>
+      </div>
+    </div>
+    <p>
+      In the years following 9/11, anti-Muslim sentiment became a structural force in American civic life. <strong>Nearly 50% of U.S. Muslims report experiencing discrimination</strong>, and 60% feel the media portrays Islam unfairly (Pew Research Center, 2017). For young Muslims — who are still forming their identities as Americans <em>and</em> as people of faith — this creates a compounding pressure. The mosque was historically the place where that tension could be held safely. But the mosque itself is under attack.
+    </p>
+
+    <!-- Chapter: Architecture -->
+    <div class="chapter-marker">
+      <span class="chapter-num" style="color:#d4c4a0;">B</span>
+      <div class="chapter-info">
+        <small>The Problem</small>
+        <h2>Zoning, NIMBY, and the "Prayer Box"</h2>
+      </div>
+    </div>
+    <p>
+      The "Not in My Backyard" (NIMBY) phenomenon has made mosque construction a civic battleground. Communities invoke concerns about property values and traffic to block Islamic institutions — often in ways that would never be applied to a church or synagogue, and that arguably violate the Religious Land Use and Institutionalized Persons Act (RLUIPA). What gets built instead are <strong>"retrofit" mosques</strong>: repurposed warehouses and storefronts with none of the architectural richness that signals cultural dignity and communal welcome. Scholars have described these spaces as mere "prayer boxes" — built for ritual, not for life.
+    </p>
+    <p>
+      The consequences are predictable. <strong>Roughly 24% of Muslim youth feel unsupported by their religious communities</strong> (Ahmed &amp; Ezzeddine, 2020). When the mosque cannot host mentorship programs, mental health outreach, or youth recreation, those needs go unmet — and young people disengage.
+    </p>
+
+    <!-- Pull quote -->
+    <div class="pull-quote">
+      "For African American Muslim communities, the mosque has historically been a site of resistance against urban displacement. When that space disappears, something irreplaceable is lost."
+      <br><small style="font-size:0.75rem; font-style:normal; color:#3a4a4f;">— Apotsos, <em>Architectural Histories</em>, 2023</small>
+    </div>
+
+    <!-- Chapter: African American Crisis -->
+    <div class="chapter-marker">
+      <span class="chapter-num" style="color:#d4c4a0;">C</span>
+      <div class="chapter-info">
+        <small>A Community in Crisis</small>
+        <h2>The Decline of African American Mosques</h2>
+      </div>
+    </div>
+    <p>
+      The 2020 U.S. Mosque Survey documented a <strong>25% drop in the number of African American mosques</strong> in just one decade. Many of these institutions are anchored in low-income neighborhoods and depend entirely on community donations to stay afloat. As their leadership ages — and as the next generation fails to be cultivated as successors — the communal functions that once radiated outward from these buildings are simply ceasing to exist.
+    </p>
+
+    <!-- Chapter: Solution -->
+    <div class="chapter-marker">
+      <span class="chapter-num" style="color:#d4c4a0;">D</span>
+      <div class="chapter-info">
+        <small>A Promising Response</small>
+        <h2>The Qahwa House Movement</h2>
+      </div>
+    </div>
+    <p>
+      The <em>maqha</em> — the Ottoman coffeehouse tradition — is being revived. Across American cities, Muslim-owned cafés are emerging as informal third spaces where young people can exist as both American and Muslim, without the formality (or perceived judgment) of a prayer hall. Research suggests that in faith-based communities, social interaction within culturally resonant environments is essential to psychological well-being (Pew, 2012). These cafés provide exactly that: a low-stakes arena for belonging.
+    </p>
+    <p>
+      But this solution comes with real limitations. Unlike mosques, cafés are commercial entities — exposed to property taxes, gentrification pressures, and market forces that RLUIPA protections do not reach. The goal must be to build from these spaces, not replace the mosque with them, while continuing to fight for equitable zoning and meaningful community infrastructure.
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MVC NARRATIVE -->
+<section id="research">
+  <div class="container fade-up">
+    <p class="section-label">Research II — IRR</p>
+    <h2 class="section-title">The "Reference Man" and<br>Maternal Safety in Car Crashes</h2>
+
+    <div class="narrative-columns">
+      <div>
+        <p>
+          For most of the 20th century, the question "is this car safe?" was answered by a single test — and a single body. The standard crash-test dummy stood 5 feet 9 inches tall, weighed 171 pounds, and was, in every anatomical detail, male. This "reference man" became the implicit definition of a normal passenger.
+        </p>
+
+        <!-- Chapter: The Data Gap -->
+        <div class="chapter-marker">
+          <span class="chapter-num" style="color:#b0c8cf;">A</span>
+          <div class="chapter-info">
+            <small>The Problem</small>
+            <h2>The Data Gap for Pregnant Drivers</h2>
+          </div>
+        </div>
+        <p>
+          Motor vehicle collisions are the <strong>leading cause of traumatic fetal mortality</strong> in the United States (Espelien, 2025). Yet the National Highway Traffic Safety Administration (NHTSA) does not require any pregnant crash-test dummy — no "pregnant ATD" — in its standard New Car Assessment Program (NCAP) safety ratings as of 2026. The result is a dataset built entirely on the male body, used to certify vehicles as safe for everyone.
+        </p>
+        <p>
+          A 2024 study from the Institute for Clinical Evaluative Sciences found that pregnant women in their second trimester are <strong>42% more likely</strong> to be involved in a serious vehicle crash than in their pre-pregnancy state. More pregnant women in cars, in vehicles not designed for them.
+        </p>
+
+        <!-- Chapter: Seatbelt Problem -->
+        <div class="chapter-marker">
+          <span class="chapter-num" style="color:#b0c8cf;">B</span>
+          <div class="chapter-info">
+            <small>The Mechanism</small>
+            <h2>How Seatbelts Harm Pregnant Passengers</h2>
+          </div>
+        </div>
+        <p>
+          The three-point seatbelt remains the most effective lifesaving device in a car — for bodies it was designed for. In a collision, the lap belt is meant to distribute force across the pelvis and bony skeleton. But for pregnant occupants, the belt routinely rides up onto the soft tissue of the abdomen. The result is <strong>uterine placental strain</strong>: even at low speeds, the sudden deceleration can cause the placenta to separate from the uterine wall — an event that can be fatal to the fetus even when the mother appears uninjured.
+        </p>
+        <p>
+          Load limiters in modern vehicles are calibrated for a non-pregnant torso. The force thresholds that protect a male driver can generate catastrophic intra-abdominal pressure for a pregnant passenger.
+        </p>
+
+        <div class="pull-quote" style="color:var(--teal);">
+          "Without immediate intervention, the 92,500 pregnant women injured annually in crashes will continue to rely on safety systems that treat their biology as an outlier rather than a requirement."
+        </div>
+
+        <!-- Chapter: Solution -->
+        <div class="chapter-marker">
+          <span class="chapter-num" style="color:#b0c8cf;">C</span>
+          <div class="chapter-info">
+            <small>The Solution</small>
+            <h2>MAMA-2B and Adaptive Engineering</h2>
+          </div>
+        </div>
+        <p>
+          The MAMA-2B is a pregnant anthropomorphic test device — a crash dummy designed to simulate the physiology of late-term pregnancy, including amniotic fluid dynamics and uterine displacement. Virtual pregnant dummy software can run thousands of crash simulations without costly physical prototypes. The technology exists. What does not yet exist is the federal mandate to use it.
+        </p>
+        <p>
+          This paper argues that the Federal Motor Vehicle Safety Standards (FMVSS) must be amended to require pregnant ATDs in all five-star safety rating evaluations. Additionally, manufacturers should be required to develop four-point seatbelt systems with biometric sensors that detect abdominal profile and auto-recalibrate force — making the pregnant body a design <em>standard</em>, not an afterthought.
+        </p>
+      </div>
+
+      <div>
+        <div class="stat-callout">
+          <div class="stat-num">92,500</div>
+          <p>Pregnant women injured in U.S. vehicle crashes annually</p>
+        </div>
+        <div class="stat-callout">
+          <div class="stat-num">42%</div>
+          <p>More likely to be in a serious crash during the second trimester vs. pre-pregnancy (ICES, 2024)</p>
+        </div>
+        <div class="stat-callout">
+          <div class="stat-num">0</div>
+          <p>Federal mandates requiring pregnant crash-test dummies in NCAP safety ratings (NHTSA, 2026)</p>
+        </div>
+        <div class="stat-callout" style="border-top-color:var(--teal);">
+          <div class="stat-num" style="color:var(--teal);">MAMA-2B</div>
+          <p>The pregnant ATD prototype that could save fetal lives — if mandated</p>
+        </div>
+        <div class="stat-callout" style="border-top-color:var(--sage);">
+          <div class="stat-num" style="color:var(--sage); font-size:1.3rem;">2025</div>
+          <p>NHTSA updated FMVSS to push for advanced female dummies — but no pregnant dummy requirement yet</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STAKEHOLDERS -->
+<section id="stakeholders">
+  <div class="container fade-up">
+    <p class="section-label">Stakeholders &amp; Perspectives</p>
+    <h2 class="section-title">Who Is Affected? Who Has Power?</h2>
+    <p style="max-width:640px; margin-bottom:2rem;">
+      Both research projects involve multiple stakeholders whose interests, biases, and authority shape the problem and any potential solution. Understanding these perspectives is essential to building effective arguments.
+    </p>
+
+    <h3 style="font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--rust); margin-bottom:1rem;">IWA — Mosque Absence &amp; Third Spaces</h3>
+    <div class="stake-grid">
+      <div class="stake-card" style="border-top:3px solid var(--terracotta);">
+        <span class="perspective-tag" style="background:#fff0eb; color:var(--terracotta);">Affected</span>
+        <div class="stake-icon" style="background:#fff0eb;">🕌</div>
+        <h3>Muslim Youth</h3>
+        <p>Experience isolation, identity pressure, and disconnection when the mosque shrinks to a prayer box. They need low-stakes spaces to negotiate dual identities as Americans and Muslims.</p>
+      </div>
+      <div class="stake-card" style="border-top:3px solid var(--deep);">
+        <span class="perspective-tag" style="background:#f0ede8; color:var(--deep);">Community</span>
+        <div class="stake-icon" style="background:#f0ede8;">👨‍👩‍👧</div>
+        <h3>African American Muslim Communities</h3>
+        <p>Face compounding crises: declining mosque numbers, aging leadership, gentrification, and surveillance. The mosque is not just spiritual — it is a site of political and cultural resistance.</p>
+      </div>
+      <div class="stake-card" style="border-top:3px solid var(--gold);">
+        <span class="perspective-tag" style="background:#faf5e8; color:var(--gold);">Institutional</span>
+        <div class="stake-icon" style="background:#faf5e8;">⚖️</div>
+        <h3>Local Governments &amp; Zoning Boards</h3>
+        <p>Hold power over whether mosques can be built. NIMBY-influenced decisions often discriminate in ways that RLUIPA is meant to prevent — but enforcement is inconsistent.</p>
+      </div>
+      <div class="stake-card" style="border-top:3px solid var(--sage);">
+        <span class="perspective-tag" style="background:#eef2ee; color:var(--sage);">Alternative</span>
+        <div class="stake-icon" style="background:#eef2ee;">☕</div>
+        <h3>Muslim Café Owners &amp; Entrepreneurs</h3>
+        <p>Pioneer the qahwa house movement, providing cultural third spaces — but face commercial pressures, gentrification risk, and the lack of RLUIPA protection that mosques receive.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--teal); margin-bottom:1rem; margin-top:3rem;">IRR — Maternal Safety in Motor Vehicle Crashes</h3>
+    <div class="stake-grid">
+      <div class="stake-card" style="border-top:3px solid var(--teal);">
+        <span class="perspective-tag" style="background:#e8f4f7; color:var(--teal);">Affected</span>
+        <div class="stake-icon" style="background:#e8f4f7;">🤰</div>
+        <h3>Pregnant Women &amp; Fetuses</h3>
+        <p>The direct victims of a system not designed for them. 92,500 injured annually. Even "safe" crashes can cause placental abruption — an injury invisible to standard safety metrics.</p>
+      </div>
+      <div class="stake-card" style="border-top:3px solid var(--slate);">
+        <span class="perspective-tag" style="background:#edf0f4; color:var(--slate);">Regulatory</span>
+        <div class="stake-icon" style="background:#edf0f4;">🏛️</div>
+        <h3>NHTSA &amp; Federal Regulators</h3>
+        <p>Acknowledge the need for female crash dummies (2025 rule update) but have not mandated pregnant ATDs. Their inaction preserves a male-default testing standard with life-or-death consequences.</p>
+      </div>
+      <div class="stake-card" style="border-top:3px solid var(--rust);">
+        <span class="perspective-tag" style="background:#fceee8; color:var(--rust);">Industry</span>
+        <div class="stake-icon" style="background:#fceee8;">🚗</div>
+        <h3>Automotive Manufacturers</h3>
+        <p>Without a legal mandate, lack the financial incentive to redesign seatbelt geometry, load limiters, or seat track ranges for pregnant passengers. Profit motive currently outweighs inclusive design.</p>
+      </div>
+      <div class="stake-card" style="border-top:3px solid var(--sage);">
+        <span class="perspective-tag" style="background:#eef2ee; color:var(--sage);">Research</span>
+        <div class="stake-icon" style="background:#eef2ee;">🔬</div>
+        <h3>Safety Researchers &amp; Engineers</h3>
+        <p>Developed tools like the MAMA-2B pregnant dummy and virtual crash simulation. The science exists — the bottleneck is regulatory will, not technical capability.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- REFLECTION -->
+<section id="reflection">
+  <div class="container fade-up">
+    <p class="section-label">Personal Reflection</p>
+    <h2 class="section-title">What I've Learned</h2>
+
+    <div class="reflection-grid">
+      <div class="reflection-card">
+        <h3>Beyond the Assignment: How Research Changed How I Think</h3>
+        <p>
+          When I began AP Seminar, I thought research meant finding evidence for a point I already believed. What I discovered — through two very different papers — is that real research means following the evidence even when it takes you somewhere unexpected. My IWA on mosques started as a paper about religion. It ended as a paper about public health, zoning law, architectural theory, and the sociology of belonging. That shift taught me that every research question is connected to a much larger web of systems, and that you have to read broadly — across disciplines, across perspectives — before you can say anything meaningful.
+        </p>
+        <p>
+          My IRR reinforced that lesson in a different domain. I came to the topic of car crashes and pregnancy thinking it was primarily a medical question. By the time I finished, I understood it as a political and economic one: the reason pregnant women are injured at these rates is not ignorance, it's the absence of mandates and the presence of financial disincentives. Research taught me to ask not just "what is happening?" but "who benefits from things staying this way?"
+        </p>
+      </div>
+
+      <div class="reflection-card">
+        <h3>Skills I've Grown: Situating a Question</h3>
+        <p>
+          One of the hardest skills this year was learning to situate a research question — to understand where your inquiry sits within a larger scholarly conversation. I had to read sources not just for evidence but for their assumptions, their gaps, and their blind spots. A study on mosque attendance isn't just data — it's a methodological choice about whose voices got counted. Learning to read that way changed how I approach information generally, not just in academic contexts.
+        </p>
+        <p>
+          I also grew in my ability to synthesize across sources without losing my own argument. Early drafts of both papers read like annotated bibliographies. Learning to weave evidence into a coherent narrative — to be the author, not just a curator of other people's claims — was the hardest and most valuable writing skill I developed this year.
+        </p>
+      </div>
+
+      <div class="reflection-card">
+        <h3>Collaboration, Time, and Presenting Before a Camera</h3>
+        <p>
+          The IMP presentations pushed me out of my comfort zone in a way that was genuinely uncomfortable and genuinely useful. Standing before a camera and delivering an argument about something you care about — while being timed, while knowing it's being evaluated — taught me that preparation is not the same as rehearsal. You can know your material inside and out and still fall apart without having practiced the actual physical experience of presenting it. I learned to treat the camera as an audience, not a machine, and to slow down when I felt myself rushing through evidence.
+        </p>
+        <p>
+          Working within a team for the IMP portion also meant navigating disagreements about framing, emphasis, and what to cut. Those conversations — sometimes frustrating, always productive — taught me more about communication than any assignment I've completed individually. Getting along with others in a research context means being willing to let go of an argument you love if the group's overall case is stronger without it.
+        </p>
+      </div>
+
+      <div class="reflection-card">
+        <h3>Next Steps: Where This Research Goes</h3>
+        <p>
+          For the mosques research, I want to connect with local Muslim community organizations to understand whether the qahwa house model is actively being pursued in my area — and whether there are ways to advocate for inclusive zoning at the municipal level. I'm interested in potentially reaching out to city council members or local RLUIPA advocates to share this research.
+        </p>
+        <p>
+          For the maternal safety research, I want to submit an abbreviated version of my IRR findings to a student research journal or share it with a local chapter of a maternal health advocacy organization. The NHTSA has a public comment process for regulatory changes — I'd like to understand how to participate in that, or to connect with researchers working on the MAMA-2B project. Both of these papers represent questions I care about beyond this classroom, and I intend to keep following them.
+        </p>
+      </div>
+    </div>
+
+    <div class="next-steps">
+      <h3>Concrete Next Steps</h3>
+      <p>Research doesn't end with a submission — these are the directions I plan to pursue.</p>
+      <ul class="steps-list">
+        <li>Connect with local Muslim community organizations and mosques to share IWA findings and explore advocacy for equitable zoning</li>
+        <li>Research student journals in public health or women's studies to submit a condensed version of the IRR</li>
+        <li>Explore the NHTSA public comment process on crash-test dummy standards and draft a citizen comment</li>
+        <li>Pursue a summer internship or volunteer placement with a maternal health advocacy nonprofit</li>
+        <li>Share both papers with my school's GSA or Muslim Student Association to spark campus dialogue</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Muskah Marof &nbsp;·&nbsp; AP Seminar 2025–2026 &nbsp;·&nbsp; College Board ID: 149169185 &nbsp;·&nbsp; Digital Portfolio</p>
+</footer>
+
+<script>
+  // Intersection observer for fade-up animations
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
